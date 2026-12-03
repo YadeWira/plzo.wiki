@@ -1,0 +1,18 @@
+# Platforms
+
+| OS | architectures | state |
+|---|---|---|
+| Linux | x86-64, x86 (32-bit), arm64 | CI on each push |
+| macOS | arm64 (Apple silicon) | CI on each push |
+| Windows | x64, x86 | CI on each push (MSYS2 MinGW); checked on Windows 10 in a VM |
+| Windows XP | x86 | the selftest checked in a VM |
+
+What CI checks on every platform: the C library and the selftest, which must
+end with `0 failures, digest A6EE854D` (every compressed byte, so every
+platform writes the same streams). On Linux x64 and arm64 also the
+FreePascal command, its selftest and `tests/cli.sh`; on Linux x64 the 7-Zip
+codec test and the zpaq-std round trip (`-mae`, `-sat`, extraction by zpaq-std
+2.19.0 and by zpaq 7.15). On x86-64 the assembly decoder is built and checked;
+on 32-bit x86 the C decoder.
+
+There is no release yet; the first will say which binaries it carries.
