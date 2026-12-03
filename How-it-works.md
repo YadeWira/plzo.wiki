@@ -25,7 +25,15 @@ recompressor needs the exact one. plzo's were found black-box
    which earlier positions it depended on. That found the rule that a search
    stops at a candidate giving a longer match than that candidate's own
    search did ([COMPRESSOR-1X-999.md](https://github.com/YadeWira/plzo/blob/main/doc/COMPRESSOR-1X-999.md)).
-4. **The corpus decides.** A compressor counts as exact only when it writes
+4. **The work memory.** The caller allocates the compressor's work memory
+   and passes it in; when the call returns it still holds the dictionary.
+   Reading that buffer after compressing growing prefixes of a file
+   (`tests/wrkdump.c`) shows which position was written to which slot at
+   each step: the bucket shapes, a write counter shared by all buckets, the
+   fill of empty entries. That solved the last ones, `lzo1b`/`lzo1c` levels
+   6, 8, 9 and 99, `lzo1_99` and `lzo1a_99`
+   ([COMPRESSOR-1B-1C.md](https://github.com/YadeWira/plzo/blob/main/doc/COMPRESSOR-1B-1C.md)).
+5. **The corpus decides.** A compressor counts as exact only when it writes
    LZO's bytes on every file of the corpus and on fuzz inputs; it then stays
    exact in every later release ([STABILITY.md](https://github.com/YadeWira/plzo/blob/main/doc/STABILITY.md)).
 

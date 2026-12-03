@@ -18,7 +18,7 @@ lzo1x_decompress_safe(out, clen, back, &dlen, NULL);
 ```
 
 Link with `-lplzo`, or put `liblzo2.so.2` where the program looks for LZO's.
-On x86-64 the LZO1X decoders use the assembly path.
+On x86-64 and AArch64 the LZO1X decoders use the assembly path.
 
 ## FreePascal
 

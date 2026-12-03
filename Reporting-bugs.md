@@ -30,7 +30,7 @@ before attaching it, and only if its contents may be public.
 ## Before reporting
 
 - `plzo t FILE.lzo`: does the file itself verify?
-- `plzo selftest`: does the build end with `digest A6EE854D`?
+- `plzo selftest`: does the build end with `digest 555F67FB`?
 - For a stream that differs from LZO 2.10's: the input, the function and the
   level are enough to reproduce it.
 

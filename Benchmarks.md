@@ -17,6 +17,11 @@ Linux, gcc -O2; plzo at commit 1f581fa, 2026-11-27.
 The assembly decoder is 1.46 times liblzo's speed; compression is 16 %
 slower. Both write the same bytes (ratio 0.648 on this set).
 
+The FreePascal command links the same assembly decoder (2026-12-03):
+`plzo x` decodes LZO1X at 863 MB/s with it against 575 MB/s with its
+Pascal code, same machine (`plzo bench --cpu=asm` / `--cpu=plain`). On
+AArch64 it is checked for identical results only; no speed measured yet.
+
 ## In zpaq-std
 
 zpaq-std with plzo's `-sa` codec `lzop0` (lzop files stored with their LZO

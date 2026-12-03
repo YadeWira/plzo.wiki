@@ -12,7 +12,7 @@ build/plzo selftest
 ```
 
 `plzo selftest` compresses and decodes every LZO method on generated data
-and ends with `selftest: 1599 runs, 0 failures, digest A6EE854D`; the digest
+and ends with `selftest: 1599 runs, 0 failures, digest 555F67FB`; the digest
 covers every compressed byte and is the same on every platform, so a
 different one means a build that writes other bytes.
 

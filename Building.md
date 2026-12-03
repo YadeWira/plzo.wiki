@@ -14,13 +14,13 @@ plugins/zpaqstd/build.sh      # build/zpaqstd/plzo.so (and the ZPAQL decoders)
 plugins/zpaqstd/build.sh win  # plzo.dll, 64 and 32 bits
 ```
 
-32-bit Linux: `make CFLAGS=-m32 NOASM=1` (the assembly decoder is x86-64 only; `NOASM=1` leaves it out anywhere).
+32-bit Linux: `make CFLAGS=-m32 NOASM=1` (the assembly decoders are x86-64 and AArch64 only; `NOASM=1` leaves it out anywhere).
 
 ## Tests
 
 | test | what it covers |
 |---|---|
-| `build/plzo selftest`, `tests/selftest.c` | every method, round trip, digest of every byte (`A6EE854D`) |
+| `build/plzo selftest`, `tests/selftest.c` | every method, round trip, digest of every byte (`555F67FB`) |
 | `python3 tests/test_compat.py` | against the system `liblzo2` (loaded at run time): every compressor's bytes, every decoder's result |
 | `tests/cmp_*.c` | one compressor family each against liblzo, over a corpus (`cmp_999.c`: LZO1X/1Y/1Z-999, all levels, with a dictionary) |
 | `tests/fuzz_*.c` | the decoders against liblzo's on damaged streams |

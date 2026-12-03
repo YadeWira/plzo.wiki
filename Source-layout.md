@@ -16,6 +16,7 @@
 | `c/lzo_api.c`, `include/lzo/` | the LZO 2.10 API |
 | `c/plzo7z.c` | the 7-Zip codec |
 | `asm/plzo_1x_d_x64.S` | x86-64 assembly LZO1X decoder |
+| `asm/plzo_1x_d_a64.S` | AArch64 assembly LZO1X decoder (also linked into the Pascal command) |
 | `pas/plzo.pas` | the Pascal library's unit (everything below behind one interface) |
 | `pas/plzo1x.pas`, `plzo999.pas`, `plzo1bc.pas`, `plzo1.pas`, `plzo1f.pas`, `plzo2a.pas`, `plzodec.pas`, `plzoopt.pas`, `plzocheck.pas`, `plzolzop.pas` | the Pascal port of the codecs and the container |
 | `src/plzo_cli.pas`, `pas/plzocli.inc`, `pas/plzotool.pas` | the command |
