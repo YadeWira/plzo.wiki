@@ -7,7 +7,7 @@
 | `c/plzo_1b_d.c`, `plzo_1c_d.c`, `plzo_1f_d.c`, `plzo_1bcf_d.inc` | LZO1B, 1C, 1F decoders |
 | `c/plzo_1x_c1.c` | `lzo1x_1` and variants, `lzo1y_1` |
 | `c/plzo_1x_999.c` | `lzo1x/1y/1z_999`, levels 1-9, with a dictionary |
-| `c/plzo_1x_opt.c` | `lzo1x_optimize` |
+| `c/plzo_1x_opt.c` | `lzo1x_optimize` and `lzo1y_optimize` |
 | `c/plzo_1bc_c.c`, `plzo_1c_999.c`, `plzo_2a_999.c` | LZO1B/1C compressors, `lzo1c_999`, `lzo2a_999` |
 | `c/plzo_1_c.c`, `plzo_1f_c.c` | LZO1, LZO1A, LZO1F compressors |
 | `c/plzo_check.c` | Adler-32, CRC-32 |

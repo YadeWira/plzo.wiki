@@ -5,7 +5,7 @@ FreePascal and C with some x86-64 assembly, and no libraries. It reads and
 writes all nine LZO formats (LZO1, 1A, 1B, 1C, 1F, 1X, 1Y, 1Z, 2A) and lzop's
 `.lzo` files, and its compressors write **the same bytes as LZO 2.10**: the
 LZO1X compressors (`lzo1x_1` and its variants, `lzo1x_999` at levels 1 to 9,
-`lzo1x_optimize`) and most of the others. A program that keeps LZO streams and
+`lzo1x_optimize`), the LZO1Y and LZO1Z ones, and most of the others. A program that keeps LZO streams and
 rebuilds them by recompressing (a precompressor such as
 [ytool](https://github.com/YadeWira/ytool), zpaq-std's `-sa`) can use it in
 place of the GPL library.

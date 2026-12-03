@@ -14,6 +14,7 @@ categories of a 93 GB collection of real files, plus 1500 more at 256 KB and
 | `lzo1`, `lzo1a`, `lzo1f_1`, `lzo1f_999` | 2026-11-27 |
 | `lzo1b`/`lzo1c` levels 1-5 and 7, `lzo1b_999`, `lzo1c_999`, `lzo2a_999` | 2026-11-27 |
 | `lzo1x_optimize` | 2026-11-27 |
+| `lzo1y_optimize` | 2026-12-03 |
 | `lzo1x_999`, `lzo1y_999`, `lzo1z_999`, levels 1-4 | 2026-11-27 (1Z: 2026-11-28) |
 | `lzo1x_999`, `lzo1y_999`, `lzo1z_999`, levels 5-9 (`lzo1x_999_compress` is level 8), with and without a preset dictionary | 2026-12-02 |
 | lzop `.lzo`: every file lzop writes is read; `plzo a` writes lzop's file byte for byte at `-1` to `-9`, with `--crc32` and filters | 2026-11-27 (`-7`..`-9`: 2026-12-02) |
@@ -23,7 +24,7 @@ categories of a 93 GB collection of real files, plus 1500 more at 256 KB and
 
 `lzo1b`/`lzo1c` levels 6, 8, 9 and 99, `lzo1_99` and `lzo1a_99` write valid
 streams that every LZO decoder reads, but mostly not LZO 2.10's bytes. A
-recompressor must not rely on them yet. `lzo1y_optimize` is not there.
+recompressor must not rely on them yet.
 
 ## Every case is checked
 
