@@ -22,6 +22,22 @@ The FreePascal command links the same assembly decoder (2026-12-03):
 Pascal code, same machine (`plzo bench --cpu=asm` / `--cpu=plain`). On
 AArch64 it is checked for identical results only; no speed measured yet.
 
+## `.plr` with an archiver
+
+`/usr/share/doc` of a Debian 13 system as a tar (717 MB), compressed by
+`lzop -3` (336,771,623 B), then `plzo r` (2026-12-03, commit
+87bc6f9), then each file by an archiver:
+
+| | of the `.lzo` | of the `.plr` | |
+|---|---|---|---|
+| `xz -9` | 247,437,604 B | 215,505,124 B | 12.9 % smaller |
+| `zstd -19` | 280,313,725 B | 234,792,837 B | 16.2 % smaller |
+| `7z -txz -mx9` | 241,383,732 B | 209,958,836 B | 13.0 % smaller |
+
+`r` took 3.9 s and `x` 3.2 s (one thread, the same Xeon). LZO1X-999 files
+(`lzop -7` to `-9`) recompress at about 1.3 MB/s of original data, for `r`'s
+check and for `x`.
+
 ## In zpaq-std
 
 zpaq-std with plzo's `-sa` codec `lzop0` (lzop files stored with their LZO
