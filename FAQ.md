@@ -32,6 +32,7 @@ is one stream.
 
 **Encryption?** No. lzop's checksums catch accidents, not tampering.
 
-**Where is the binary?** Not released yet: [[Building]].
+**Where is the binary?** On the
+[releases page](https://github.com/YadeWira/plzo/releases); see [[Installing]].
 
 **How to report a bug?** `plzo report FILE`: [[Reporting bugs|Reporting-bugs]].

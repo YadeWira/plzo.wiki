@@ -1,8 +1,9 @@
 # Installing
 
-**There is no release yet** (the version in the source is 0.2.0). Until the
-first one, build plzo from source: [[Building]]. It needs FreePascal 3.2 for
-the command and a C compiler (gcc or clang) for the library and the plugins.
+Download the archive for your platform from the
+[releases page](https://github.com/YadeWira/plzo/releases) (see the table below), or build
+from source: [[Building]]. Building needs FreePascal 3.2 for the command and a
+C compiler (gcc or clang) for the library and the plugins.
 
 ```sh
 git clone https://github.com/YadeWira/plzo

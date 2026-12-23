@@ -7,7 +7,7 @@ categories of a 93 GB collection of real files, plus 1500 more at 256 KB and
 
 ## Modeled: byte-identical with LZO 2.10
 
-| part | exact since (commit date; no release yet) |
+| part | exact since (commit date; all in 0.2.0) |
 |---|---|
 | decoders of all 9 formats (`*_decompress` and `*_decompress_safe`; C and Pascal, LZO1X also in x86-64 and AArch64 assembly): same return code and same bytes, damaged and truncated streams included (10^5 to 10^6 fuzz cases each) | 2026-11-27 |
 | `lzo1x_1`, `lzo1x_1_11`, `lzo1x_1_12`, `lzo1x_1_15`, `lzo1y_1` | 2026-11-27 |

@@ -49,7 +49,7 @@ comes back byte for byte, and nothing is written unless it verified.
 
 ## Pages
 
-- [[Installing]]: there is no release yet; building it
+- [[Installing]]: the release archives, or building it
 - [[Using plzo|Using-plzo]]: commands, switches, examples
 - [[What plzo handles|What-plzo-handles]]: which LZO formats and compressors, and how exact each is
 - [[Benchmarks]]: speed against liblzo, the recompressors, and zpaq-std with and without plzo

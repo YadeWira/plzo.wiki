@@ -16,4 +16,6 @@ codec test and the zpaq-std round trip (`-mae`, `-sat`, extraction by zpaq-std
 test-asm`), and the Pascal command uses it too (`--cpu=asm`, the default;
 `--cpu=plain` is the Pascal code); on 32-bit x86 the C decoder.
 
-There is no release yet; the first will say which binaries it carries.
+Releases carry the command for Linux x86-64 and arm64, macOS arm64 and
+Windows x64, and the library and plugins for all six: [[Installing]]. The
+Windows command uses lzocm without AVX2: `r` writes the same bytes, slower.
