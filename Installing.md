@@ -16,8 +16,21 @@ and ends with `selftest: 3198 runs, 0 failures, digest 555F67FB`; the digest
 covers every compressed byte and is the same on every platform, so a
 different one means a build that writes other bytes.
 
-The first release will carry, per platform, the `plzo` command, the C library
-(`libplzo`, and `liblzo2.so.2` as a drop-in), the 7-Zip codec and the
-zpaq-std plugin, with a `SHA256SUMS` file; this page will list the archives.
-Until then: the library and the 7-Zip codec in [[Library and 7-Zip|Library-and-7-Zip]],
-the plugin in [[The zpaq-std plugin|The-zpaq-std-plugin]].
+## The release's archives
+
+`V` is the version. Every release has a `SHA256SUMS` file: check a download
+with `sha256sum -c SHA256SUMS --ignore-missing`.
+
+| archive | what is inside | platforms |
+|---|---|---|
+| `plzo-V-PLATFORM` | the `plzo` command | linux-x86_64, linux-arm64, macos-arm64, windows-x64 |
+| `plzo-V-lib-PLATFORM` | the C library, LZO's headers, the 7-Zip codec (on Linux also `liblzo2.so.2`) | those, and linux-x86, windows-x86 |
+| `plzo-V-zpaqstd-plugin-PLATFORM` | the zpaq-std plugin | all six |
+| `plzo-V-zpaqstd` | the plugin's sources, which build alone | any |
+
+Linux and macOS archives are `.tar.gz`, Windows ones `.zip`. There is no
+32-bit command yet (nor one for Windows XP). After installing the command,
+run `plzo selftest`.
+
+More: [[Library and 7-Zip|Library-and-7-Zip]] and
+[[The zpaq-std plugin|The-zpaq-std-plugin]].
