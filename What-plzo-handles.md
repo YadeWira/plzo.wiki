@@ -25,6 +25,15 @@ categories of a 93 GB collection of real files, plus 1500 more at 256 KB and
 Since 2026-12-03 that is every compressor of LZO 2.10: none writes
 other bytes than the library.
 
+## Recompressed
+
+| input | commands |
+|---|---|
+| lzop files (`.lzo`, `.tzo`) | `pc`, `rr`, `r`; zpaq-std's `-sa` (codec `lzop0`, which also takes lzop-compressed initramfs) |
+
+LZO inside other containers (squashfs and other file systems, kernels in
+other wrappers, loose streams) is not taken yet.
+
 ## Every case is checked
 
 - Differential tests (`tests/test_compat.py`, `tests/cmp_*.c`) load the

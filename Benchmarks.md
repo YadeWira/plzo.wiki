@@ -22,21 +22,52 @@ The FreePascal command links the same assembly decoder (2026-12-03):
 Pascal code, same machine (`plzo bench --cpu=asm` / `--cpu=plain`). On
 AArch64 it is checked for identical results only; no speed measured yet.
 
-## `.plr` with an archiver
+## The recompressors
 
-`/usr/share/doc` of a Debian 13 system as a tar (717 MB), compressed by
-`lzop -3` (336,771,623 B), then `plzo r` (2026-12-03, commit
-87bc6f9), then each file by an archiver:
+Intel Xeon E5-2697A v4, Linux. The `pc` numbers with an archiver are from
+2026-12-03 (the command was then called `r`); the `rr` and `r` ones from
+`main` with lz6 2.5.0 (2026-12). Times were taken on a loaded machine: a
+guide to their order, not a speed measurement.
 
-| | of the `.lzo` | of the `.plr` | |
+`plzo pc` undoes the LZO blocks of an lzop file that plzo rebuilds byte for
+byte, so that an archiver compresses the data instead of LZO's output
+([doc/FORMAT-PLPC.md](https://github.com/YadeWira/plzo/blob/main/doc/FORMAT-PLPC.md)). `/usr/share/doc` of a Debian 13
+system as a tar (717 MB), compressed by `lzop -3` (337 MB), then by an
+archiver:
+
+| | `.lzo` | `.plpc` | |
 |---|---|---|---|
 | `xz -9` | 247,437,604 B | 215,505,124 B | 12.9 % smaller |
 | `zstd -19` | 280,313,725 B | 234,792,837 B | 16.2 % smaller |
-| `7z -txz -mx9` | 241,383,732 B | 209,958,836 B | 13.0 % smaller |
 
-`r` took 3.9 s and `x` 3.2 s (one thread, the same Xeon). LZO1X-999 files
-(`lzop -7` to `-9`) recompress at about 1.3 MB/s of original data, for `r`'s
-check and for `x`.
+`pc` took 3.9 s and `x` 3.2 s on it (`-1` to `-6`); LZO1X-999 files (`-7`
+to `-9`) recompress at about 1.3 MB/s.
+
+`plzo rr` does both steps itself: the `.plpc` compressed by lz6, in a `.plc`
+([doc/FORMAT-PLC.md](https://github.com/YadeWira/plzo/blob/main/doc/FORMAT-PLC.md)). A 48 MB tar of text compressed
+by `lzop -3` (14,005,619 B) gives 6,402,862 B at `rr -5` and
+5,367,948 B at `rr -15` (about a minute); one of binaries (18,481,455 B),
+9,306,362 and 7,345,085 B. At `-15` it is a little smaller than `xz -9` on
+their `.plpc` (5,447,768 and 7,407,208 B).
+
+`plzo r` compresses the `.lzo` as it is, with lzocm: a context-mixing model
+of the LZO1X stream itself (a match's offset coded as its first bytes and
+the rank of its source), 5 levels, symmetric (`x` takes as long as `r
+--no-verify`), in a `.plr` ([doc/FORMAT-PLR.md](https://github.com/YadeWira/plzo/blob/main/doc/FORMAT-PLR.md)). The
+same two tars, one file, the encode alone (`r` checks by decoding after it,
+which doubles its time unless `--no-verify`):
+
+| | what it does | text `.lzo` 14,005,619 B | binaries `.lzo` 18,481,455 B | `x` | memory |
+|---|---|---|---|---|---|
+| `pc` | LZO blocks undone, for an archiver | `.plpc` 48,001,937 B, 0.5 s | `.plpc` 48,001,937 B, 0.6 s | 0.4 s | ~25 MB |
+| `rr -9` | the `.plpc` by lz6 | 5,795,877 B, 25 s | 8,395,534 B, 20 s | ~1 s | 640-690 MB |
+| `r -1` | the `.lzo` by lzocm | 7,034,431 B, 6 s | 10,929,683 B, 9 s | as `r` | 80-85 MB |
+| `r -3` (default) | | 5,535,491 B, 40 s | 7,829,339 B, 48 s | as `r` | 170-175 MB |
+| `r -5` | | 4,204,254 B, 179 s | 6,411,639 B, 210 s | as `r` | 600 MB |
+
+`r -4` and `-5` give the smallest files; `r` is slow both ways (0.1 to
+2 MB/s), and `rr -14` is already smaller than the default `r -3` here
+(5,391,655 and 7,357,784 B); `rr` is the fast one to decompress; `pc` leaves the compression to an archiver.
 
 ## In zpaq-std
 

@@ -2,15 +2,16 @@
 
 **Lossless?** Yes. `plzo x` gives back the original byte for byte, after
 checking every checksum of the `.lzo`; `plzo a` reads its `.lzo` back and
-compares before writing it.
+compares before writing it. `pc`, `rr` and `r` do the same with the `.lzo`
+they rebuild.
 
 **Is a `.lzo` from plzo an lzop file?** Yes: the same bytes lzop 1.04 writes
 for the same level and options, and lzop reads plzo's files and the other way
 round.
 
-**Does it compress better than LZO?** No, the same: it writes LZO 2.10's
-bytes. What it adds is an MIT license, a faster decoder on x86-64, and
-recompression in zpaq-std.
+**Does it compress better than LZO?** `plzo a` no: it writes LZO 2.10's
+bytes. For what is already in a `.lzo`, `pc`, `rr` and `r` give smaller
+files ([[Benchmarks]]).
 
 **Can I use it instead of liblzo?** Yes: the same C API and a `liblzo2.so.2`
 drop-in; or the Pascal unit. For recompression, use only the compressors

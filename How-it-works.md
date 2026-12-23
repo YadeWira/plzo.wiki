@@ -37,6 +37,14 @@ recompressor needs the exact one. plzo's were found black-box
    LZO's bytes on every file of the corpus and on fuzz inputs; it then stays
    exact in every later release ([STABILITY.md](https://github.com/YadeWira/plzo/blob/main/doc/STABILITY.md)).
 
+## The command's recompressors
+
+`pc` stores each block of an lzop file decompressed when plzo recompresses it
+to exactly the same bytes, and verbatim when not; `rr` compresses that file
+with lz6. `r` leaves the blocks as they are and codes the LZO1X stream itself
+with lzocm, a context-mixing model that knows the stream's tokens. All three
+rebuild the `.lzo` and compare it before writing.
+
 ## Recompressing (zpaq-std's `-sa`)
 
 For an lzop file, each block that plzo recompresses to exactly the same bytes

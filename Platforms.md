@@ -9,8 +9,8 @@
 
 What CI checks on every platform: the C library and the selftest, which must
 end with `0 failures, digest 555F67FB` (every compressed byte, so every
-platform writes the same streams). On Linux x64 and arm64 also the
-FreePascal command, its selftest and `tests/cli.sh`; on Linux x64 the 7-Zip
+platform writes the same streams). On Linux x64 and arm64 and on macOS also
+the FreePascal command and its selftest (on Linux, `tests/cli.sh` too); on Linux x64 the 7-Zip
 codec test and the zpaq-std round trip (`-mae`, `-sat`, extraction by zpaq-std
 2.19.0 and by zpaq 7.15). On x86-64 and AArch64 the assembly decoder is built and checked (`make
 test-asm`), and the Pascal command uses it too (`--cpu=asm`, the default;

@@ -6,7 +6,8 @@ Windows builds.
 
 ```sh
 make                          # build/libplzo.a, libplzo.so, liblzo2.so.2
-make cli                      # build/plzo (FreePascal); make test-cli
+make cli                      # build/plzo (FreePascal and a C compiler); make test-cli
+                              # NOLZ6=1 builds it without rr, NOCM=1 without r
 make cli-win64                # build/plzo.exe (needs FPC's win64 units)
 make 7z                       # build/plzo7z.so; make test-7z
 make 7z-win                   # build/win64 and build/win32 plzo7z.dll
@@ -26,7 +27,7 @@ plugins/zpaqstd/build.sh win  # plzo.dll, 64 and 32 bits
 | `tests/fuzz_*.c` | the decoders against liblzo's on damaged streams |
 | `tests/pas_diff.pas`, `pas_test1x.pas` | the Pascal port against the C library |
 | `tests/test_lzop.sh`, `lzop_tool.c` | `.lzo` files against lzop 1.04 |
-| `tests/cli.sh` | the command: the rules of doc/CLI.md, signals, exit codes (122 cases) |
+| `tests/cli.sh` | the command: the rules of doc/CLI.md, signals, exit codes (176 cases) |
 | `tests/test_7z.sh` | the 7-Zip codec |
 | `tests/test_sa.c` | the `-sa` transform round trip |
 | `plugins/zpaqstd/build.sh check`, `test.sh`, `test_zpaql.py` | the zpaq-std plugin and its ZPAQL decoders |

@@ -22,6 +22,13 @@ is written.
   10^5 to 10^6 cases per format), also under AddressSanitizer.
 - **Refuses an output that is its own input**, also through a link.
 
+- **The recompressors check what they wrote.** `pc`, `rr` and `r` rebuild the
+  `.lzo` from their own file and compare it with the input before the name is
+  taken; `x` checks the rebuilt `.lzo`'s size and BLAKE3-128.
+
+The table below was measured on `a` and `x` with `.lzo` files; the same runs
+were not made for `.plpc`, `.plc` and `.plr`.
+
 ## What it does not do
 
 It does not repair a damaged `.lzo` (`--keep-corrupt` keeps what decoded

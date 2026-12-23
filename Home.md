@@ -13,6 +13,9 @@ place of the GPL library.
 ```sh
 plzo a notes.txt         # -> notes.txt.lzo, the very file lzop -3 writes
 plzo x notes.txt.lzo     # -> notes.txt, every checksum verified first
+plzo pc pack.tzo         # -> pack.tzo.plpc: its LZO blocks undone, for an archiver
+plzo rr pack.tzo         # -> pack.tzo.plc: the same, compressed by lz6
+plzo r pack.tzo          # -> pack.tzo.plr: compressed as it is, by context mixing
 ```
 
 Nothing is written under an output's name unless it verified: `a`
@@ -25,27 +28,31 @@ compressor decision was found black-box, by observing the system `liblzo2`
 
 ## The family
 
-plzo is a cousin of the pack-algorithm family of recompressors: it follows
-the same rules (the command, verification before writing, the plugins), and
-it is both an LZO compressor and a recompressor of what is already in LZO.
+plzo is the cousin of a family of recompressors that share one rule: the original
+comes back byte for byte, and nothing is written unless it verified.
 
-| Project | Formats | Successor of |
+| Sibling | Formats | Successor of |
 |---|---|---|
-| [PJA](https://github.com/YadeWira/PJA) | JPEG, JPEG-LS and JPEG 2000 | packJPG |
-| [PPA](https://github.com/YadeWira/PPA) | the PNG family (PNG, APNG, MNG, JNG) | packPNG |
-| [PMPA](https://github.com/YadeWira/PMPA) | MPEG audio (MP1, MP2, MP3) | packMP3, packMP2 |
-| [PRA](https://github.com/YadeWira/PRA) | raster images (PNM, BMP, TIFF, PSD, HDR, ...) | packPNM |
+| [PJA](https://github.com/YadeWira/PJA) | JPEG, JPEG-LS and JPEG 2000 | [packJPG](https://github.com/YadeWira/packJPG) |
+| [PMPA](https://github.com/YadeWira/PMPA) | MPEG audio (MP1, MP2, MP3) | [packMP3](https://github.com/YadeWira/packMP3), [packMP2](https://github.com/YadeWira/packMP2) |
+| [PRA](https://github.com/YadeWira/PRA) | raster images (PNM, BMP, TIFF, PSD, HDR, ...) | [packPNM](https://github.com/packjpg/packPNM) |
+| [PPA](https://github.com/YadeWira/PPA) | the PNG family (PNG, APNG, MNG, JNG) | [packPNG](https://github.com/YadeWira/packPNG) |
 | [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
 | [POA](https://github.com/YadeWira/POA) | Ogg (Vorbis, Opus, FLAC, Speex, Theora) | (new) |
 | [PDA](https://github.com/YadeWira/PDA) | documents (PDF, Office, OpenDocument, EPUB, CHM, ...) | (new) |
-| **plzo** (cousin) | LZO: every format, and lzop's `.lzo` | LZO 2.10, as MIT |
+| [PZA](https://github.com/YadeWira/PZA) | deflate streams: zip, gzip, zlib | packZIP |
+| [PEA](https://github.com/YadeWira/PEA) | executables (PE, ELF, Mach-O), UPX-packed or not | (new) |
+
+| Cousin | What it does | Why a cousin |
+|---|---|---|
+| **PLZO** | LZO: a compressor (LZO1X) and a recompressor of LZO streams (lzop, kernels and initramfs, squashfs, ...) | a clean-room LZO, byte for byte with LZO 2.10; not a pack* successor |
 
 ## Pages
 
 - [[Installing]]: there is no release yet; building it
 - [[Using plzo|Using-plzo]]: commands, switches, examples
 - [[What plzo handles|What-plzo-handles]]: which LZO formats and compressors, and how exact each is
-- [[Benchmarks]]: speed against liblzo, and size in zpaq-std with and without plzo
+- [[Benchmarks]]: speed against liblzo, the recompressors, and zpaq-std with and without plzo
 - [[Safety and robustness|Safety-and-robustness]]: damaged streams, fuzzing, full disks, kills
 - [[Reporting bugs|Reporting-bugs]]: `plzo report`, and what it does and does not contain
 - [[The zpaq-std plugin|The-zpaq-std-plugin]]: LZO1X as a `-ma` codec, lzop files in `-sa`
@@ -66,5 +73,5 @@ the format notes ([FORMAT-LZOP.md](https://github.com/YadeWira/plzo/blob/main/do
 [PROVENANCE.md](https://github.com/YadeWira/plzo/blob/main/doc/PROVENANCE.md).
 
 LZO's formats are LZO's and do not change, and a compressor that is
-byte-exact stays byte-exact; plzo's own formats (the 7-Zip coder, the `-sa`
-codec) are experimental until a 0.9.x: [STABILITY.md](https://github.com/YadeWira/plzo/blob/main/doc/STABILITY.md).
+byte-exact stays byte-exact; plzo's own formats (`.plpc`, `.plc`, `.plr`, the
+7-Zip coder, the `-sa` codec) are experimental until a 0.9.x: [STABILITY.md](https://github.com/YadeWira/plzo/blob/main/doc/STABILITY.md).
