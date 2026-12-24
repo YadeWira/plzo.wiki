@@ -21,8 +21,8 @@ listed as exact in [[What plzo handles|What-plzo-handles]].
 disassembled; every rule was found by observing its output
 ([PROVENANCE.md](https://github.com/YadeWira/plzo/blob/main/doc/PROVENANCE.md)).
 
-**Cross-platform?** Linux, macOS and Windows; every build writes the same
-bytes (the selftest digest is checked on each). See [[Platforms]].
+**Cross-platform?** Linux and Windows; every build writes the same bytes (the
+selftest digest is checked on each). macOS support is theoretical, untested. See [[Platforms]].
 
 **Damaged files?** `x` and `t` stop with an error at the block that fails and
 write nothing; `--keep-corrupt` keeps what decoded before it.

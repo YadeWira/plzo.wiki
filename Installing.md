@@ -24,7 +24,7 @@ with `sha256sum -c SHA256SUMS --ignore-missing`.
 
 | archive | what is inside | platforms |
 |---|---|---|
-| `plzo-V-PLATFORM` | the `plzo` command | linux-x86_64, linux-arm64, macos-arm64, windows-x64 |
+| `plzo-V-PLATFORM` | the `plzo` command | linux-x86_64, linux-arm64, windows-x64 (macos-arm64: theoretical, may be missing) |
 | `plzo-V-lib-PLATFORM` | the C library, LZO's headers, the 7-Zip codec (on Linux also `liblzo2.so.2`) | those, and linux-x86, windows-x86 |
 | `plzo-V-zpaqstd-plugin-PLATFORM` | the zpaq-std plugin | all six |
 | `plzo-V-zpaqstd` | the plugin's sources, which build alone | any |
